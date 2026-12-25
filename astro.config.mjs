@@ -39,7 +39,7 @@ export default defineConfig({
       injectRegister: false,
       includeManifestIcons: false,
       generateSW: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,webp}"],
+        globPatterns: ["**/*.{js,css,svg,png,ico,webp}"],
         globIgnores: [
           "screenshots/**",
           "og-image.webp",
@@ -48,6 +48,38 @@ export default defineConfig({
         navigateFallback: null,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "pages-cache",
+              networkTimeoutSeconds: 3,
+              fetchOptions: {
+                cache: "no-cache",
+              },
+              expiration: {
+                maxEntries: 20,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/_astro/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "astro-assets",
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
             handler: "CacheFirst",
