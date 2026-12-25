@@ -276,12 +276,20 @@ const ogImage = new URL("/og-image.webp", Astro.site);
           }
 
           const checkForUpdate = () => {
+            if (
+              !registration.active &&
+              !registration.installing &&
+              !registration.waiting
+            ) {
+              return;
+            }
+
             const now = Date.now();
             if (now - lastUpdateCheckAt < UPDATE_CHECK_COOLDOWN_MS) {
               return;
             }
             lastUpdateCheckAt = now;
-            void registration.update();
+            void registration.update().catch(() => {});
           };
 
           checkForUpdate();
