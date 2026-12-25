@@ -139,6 +139,10 @@ const { class: className, ...rest } = Astro.props;
     margin: auto;
   }
 
+  :global(:root[data-color-scheme="dark"]) .root svg {
+    filter: brightness(0.84) contrast(1.06);
+  }
+
   #decoration-pin {
     opacity: 0;
   }

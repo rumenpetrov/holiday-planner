@@ -15,12 +15,22 @@ const { class: className, variant = "primary", ...rest } = Astro.props;
 
 <style>
   .button {
-    border: 0;
+    border: var(--theme-border-width-subtle) solid transparent;
+    border-radius: var(--theme-radius-sm);
     padding: var(--theme-space-button-y) var(--theme-space-button-x);
     cursor: pointer;
     font-family: inherit;
     font-size: inherit;
-    transition: background-color var(--theme-transition-duration-base) ease;
+    font-weight: 500;
+    transition:
+      background-color var(--theme-transition-duration-fast) ease,
+      border-color var(--theme-transition-duration-fast) ease,
+      box-shadow var(--theme-transition-duration-fast) ease,
+      scale var(--theme-transition-duration-fast) ease;
+  }
+
+  .button:active {
+    scale: 0.97;
   }
 
   .button.primary {
@@ -28,9 +38,33 @@ const { class: className, variant = "primary", ...rest } = Astro.props;
     color: var(--theme-palette-primary-contrast);
   }
 
+  .button.primary:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--theme-palette-primary) 90%,
+      var(--theme-palette-dominant-contrast)
+    );
+    box-shadow: 0 2px 8px
+      rgb(from var(--theme-palette-dominant-contrast) r g b / 0.16);
+  }
+
   .button.secondary {
     background-color: var(--theme-palette-secondary);
     color: var(--theme-palette-secondary-contrast);
+    border-color: var(--theme-border-color-subtle);
+  }
+
+  .button.secondary:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--theme-palette-secondary) 92%,
+      var(--theme-palette-dominant-contrast)
+    );
+    border-color: color-mix(
+      in oklab,
+      var(--theme-palette-dominant-contrast) 32%,
+      transparent
+    );
   }
 
   .button[hidden] {

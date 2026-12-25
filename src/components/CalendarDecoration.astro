@@ -232,6 +232,10 @@ const { class: className, ...rest } = Astro.props;
     transform: translateX(30px);
     opacity: 0;
   }
+
+  :global(:root[data-color-scheme="dark"]) svg {
+    filter: brightness(0.84) contrast(1.06);
+  }
 </style>
 
 <script>

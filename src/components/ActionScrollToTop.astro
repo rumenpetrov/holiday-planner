@@ -17,33 +17,73 @@ const { class: className, ...rest } = Astro.props;
 </button>
 
 <style>
-  html {
-    container-type: scroll-state;
-  }
-
   .root {
     position: fixed;
-    /* Related to mobile main menu and font size */
-    bottom: 80px;
+    /* Clears the fixed mobile bottom navigation bar */
+    bottom: 76px;
     right: 20px;
     z-index: var(--theme-elevation-fab);
-    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--theme-border-width-subtle) solid transparent;
     border-radius: 50%;
-    padding: 8px;
+    padding: var(--theme-space-size-200);
+    background-color: var(--theme-palette-primary);
+    color: var(--theme-palette-primary-contrast);
+    box-shadow: 0 4px 14px
+      rgb(from var(--theme-palette-dominant-contrast) r g b / 0.22);
     cursor: pointer;
+    transition:
+      translate var(--theme-transition-duration-fast) ease,
+      opacity var(--theme-transition-duration-fast) ease,
+      visibility var(--theme-transition-duration-fast) ease,
+      background-color var(--theme-transition-duration-fast) ease,
+      box-shadow var(--theme-transition-duration-fast) ease,
+      scale var(--theme-transition-duration-fast) ease;
 
     @media (min-width: 500px) {
-      bottom: 100px;
+      bottom: 88px;
     }
 
-    @media (min-width: 1200px) {
-      bottom: 20px;
+    @media (min-width: 960px) {
+      bottom: 24px;
+    }
+  }
+
+  .root:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--theme-palette-primary) 90%,
+      var(--theme-palette-dominant-contrast)
+    );
+    box-shadow: 0 6px 18px
+      rgb(from var(--theme-palette-dominant-contrast) r g b / 0.28);
+  }
+
+  .root:active {
+    scale: 0.94;
+  }
+
+  @supports (container-type: scroll-state) {
+    :global(html) {
+      container-type: scroll-state;
     }
 
-    transition: translate var(--theme-transition-duration-fast) ease;
+    .root {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.92;
+    }
 
-    @container not scroll-state(scrollable: top) {
-      translate: 0 200%;
+    @container scroll-state(scrollable: top) {
+      .root {
+        visibility: visible;
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
     }
   }
 </style>

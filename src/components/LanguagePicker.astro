@@ -78,9 +78,29 @@ const locale = getLangFromUrl(Astro.url);
 <style>
   a {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     font-size: 1.5rem;
     line-height: 1;
     text-decoration: none;
+    transition:
+      background-color var(--theme-transition-duration-fast) ease,
+      scale var(--theme-transition-duration-fast) ease;
+  }
+
+  a:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--theme-palette-dominant-contrast) 8%,
+      transparent
+    );
+  }
+
+  a:active {
+    scale: 0.94;
   }
 
   a svg {
