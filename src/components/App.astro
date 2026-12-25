@@ -255,9 +255,21 @@ const ogImage = new URL("/og-image.webp", Astro.site);
 
       const UPDATE_CHECK_COOLDOWN_MS = 5000;
       let lastUpdateCheckAt = 0;
+      let isRefreshing = false;
+
+      if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (isRefreshing) {
+            return;
+          }
+          isRefreshing = true;
+          window.location.reload();
+        });
+      }
 
       registerSW({
         immediate: true,
+        updateViaCache: "none",
         onRegisteredSW(_swUrl, registration) {
           if (!registration) {
             return;
@@ -271,6 +283,8 @@ const ogImage = new URL("/og-image.webp", Astro.site);
             lastUpdateCheckAt = now;
             void registration.update();
           };
+
+          checkForUpdate();
 
           document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "visible") {
