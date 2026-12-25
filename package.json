@@ -10,14 +10,14 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
-    "astro": "7.4.1",
-    "gsap": "3.15.0",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.3",
+    "gsap": "3.15.1",
     "lit": "3.3.3"
   },
   "devDependencies": {
-    "@vite-pwa/astro": "2.0.4",
-    "prettier": "3.9.10",
-    "prettier-plugin-astro": "1.1.1"
+    "@vite-pwa/astro": "2.0.5",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2"
   }
 }
