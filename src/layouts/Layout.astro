@@ -98,8 +98,11 @@ const t = useTranslations(locale);
   header {
     position: relative;
     z-index: 2;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
     padding: var(--theme-space-size-400);
   }
 
@@ -109,7 +112,7 @@ const t = useTranslations(locale);
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      padding: var(--theme-space-size-600);
+      padding: var(--theme-space-size-600) var(--theme-space-size-200);
     }
   }
 
@@ -134,7 +137,7 @@ const t = useTranslations(locale);
   }
 
   .menu-languages {
-    margin: 0 var(--theme-space-size-200);
+    margin: 0;
   }
 
   main {
@@ -144,6 +147,7 @@ const t = useTranslations(locale);
   }
 
   .wrapper {
+    box-sizing: border-box;
     max-width: 100%;
     padding: 0 var(--theme-space-size-200);
     margin: 0 auto;
@@ -159,6 +163,14 @@ const t = useTranslations(locale);
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: var(--theme-space-size-200);
+    margin-top: var(--theme-space-size-300);
+  }
+
+  @media (min-width: 600px) {
+    .actions {
+      margin-top: 0;
+    }
   }
 
   html:not([data-color-scheme]) #color-scheme-trigger {
@@ -171,15 +183,36 @@ const t = useTranslations(locale);
 
   #color-scheme-trigger-placeholder,
   #color-scheme-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: none;
+    border-radius: 50%;
     background-color: transparent;
-    width: 32px;
-    height: 32px;
-    margin: 0 var(--theme-space-size-200);
+    width: 36px;
+    height: 36px;
+    margin: 0;
     cursor: pointer;
+    transition:
+      background-color var(--theme-transition-duration-fast) ease,
+      scale var(--theme-transition-duration-fast) ease;
+  }
+
+  #color-scheme-trigger:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--theme-palette-dominant-contrast) 8%,
+      transparent
+    );
+  }
+
+  #color-scheme-trigger:active {
+    scale: 0.94;
   }
 
   #color-scheme-trigger svg {
+    width: 24px;
+    height: 24px;
     fill: var(--theme-palette-dominant-contrast);
   }
 

@@ -158,7 +158,14 @@ const { data: listYear, error } = await CalendarService.getYearData(
                 </div>
               ) : (
                 <div class="section-grid-column">
-                  <HPTypography>{`:(`}</HPTypography>
+                  <div class="events">
+                    <HPTypography
+                      disableMarginBottom
+                      style="color: var(--theme-palette-text-muted); font-style: italic;"
+                    >
+                      {t("GLOBAL.NO_HOLIDAYS_THIS_MONTH")}
+                    </HPTypography>
+                  </div>
                 </div>
               )}
             </div>
@@ -205,10 +212,10 @@ const { data: listYear, error } = await CalendarService.getYearData(
     justify-content: center;
     align-items: center;
     padding: var(--theme-space-size-100) var(--theme-space-size-200);
+    border-radius: var(--theme-radius-sm);
     background-color: var(--theme-palette-primary);
     color: var(--theme-palette-primary-contrast);
-    margin: var(--theme-space-size-100) var(--theme-space-size-200)
-      var(--theme-space-size-400) var(--theme-space-size-200);
+    margin: 0;
   }
 
   .page-header-year::before {
@@ -218,13 +225,16 @@ const { data: listYear, error } = await CalendarService.getYearData(
     right: calc(-1 * var(--theme-space-size-100));
     left: calc(-1 * var(--theme-space-size-100));
     height: var(--theme-space-size-100);
+    border-radius: var(--theme-radius-sm);
     background-color: var(--theme-palette-primary);
   }
 
   .page-header-content {
     flex: 1 1 auto;
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
+    gap: var(--theme-space-size-300);
     font-size: inherit;
     font-weight: inherit;
   }
@@ -245,22 +255,31 @@ const { data: listYear, error } = await CalendarService.getYearData(
   }
 
   .legend {
-    padding-bottom: var(--theme-space-size-400);
+    padding-bottom: var(--theme-space-size-500);
+  }
+
+  .legend dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--theme-space-size-200) var(--theme-space-size-500);
   }
 
   .legend-row {
     display: flex;
     align-items: center;
-    margin-bottom: var(--theme-space-size-100);
   }
 
   .legend-preview {
     display: inline-block;
-    width: 2em;
+    box-sizing: border-box;
+    width: 1.75em;
     height: 1em;
     margin-right: var(--theme-space-size-200);
     overflow: hidden;
     text-indent: 100%;
+    border: var(--theme-border-width-subtle) solid
+      var(--theme-border-color-subtle);
+    border-radius: var(--theme-radius-sm);
     background-color: gray;
   }
 
@@ -290,7 +309,13 @@ const { data: listYear, error } = await CalendarService.getYearData(
   .timeline {
     position: relative;
     z-index: 1;
-    padding: 0 var(--theme-space-size-600);
+    padding: 0 0 0 var(--theme-space-size-500);
+  }
+
+  @media (min-width: 700px) {
+    .timeline {
+      padding: 0 var(--theme-space-size-600);
+    }
   }
 
   .timeline::before {
@@ -312,13 +337,20 @@ const { data: listYear, error } = await CalendarService.getYearData(
   .timeline-point::before {
     position: absolute;
     top: 100%;
-    left: calc(-1 * var(--theme-space-size-600));
+    left: calc(-1 * var(--theme-space-size-500));
     content: "";
-    width: calc(100% + (var(--theme-space-size-600) * 2));
+    width: calc(100% + var(--theme-space-size-500) + var(--theme-space-size-400));
     border-width: 0 0 var(--theme-border-size-thick) 0;
     border-style: solid;
     border-color: var(--block-calendar-timeline-color);
     margin: var(--theme-space-size-100) 0;
+  }
+
+  @media (min-width: 700px) {
+    .timeline-point::before {
+      left: calc(-1 * var(--theme-space-size-600));
+      width: calc(100% + (var(--theme-space-size-600) * 2));
+    }
   }
 
   .timeline-point-link {
@@ -332,10 +364,17 @@ const { data: listYear, error } = await CalendarService.getYearData(
     visibility: hidden;
     position: absolute;
     right: 100%;
-    width: var(--theme-space-size-600);
+    width: var(--theme-space-size-500);
     height: var(--theme-space-size-100);
     background-color: var(--block-calendar-timeline-color);
     transition: opacity var(--theme-transition-duration-base) ease-in-out;
+  }
+
+  @media (min-width: 700px) {
+    .timeline-point-link::before,
+    .timeline-point-link::after {
+      width: var(--theme-space-size-600);
+    }
   }
 
   .timeline-point-link::before {
@@ -367,19 +406,26 @@ const { data: listYear, error } = await CalendarService.getYearData(
 
   hp-month {
     box-sizing: border-box;
-    min-width: 300px;
+    width: 100%;
+    min-width: 0;
     font-family: var(--theme-font-family-body);
     padding: var(--theme-space-size-200);
     margin-bottom: var(--theme-space-size-400);
     border: none;
     outline-width: calc(var(--theme-space-size-100) / 2);
     outline-style: dashed;
-    outline-color: var(--block-calendar-timeline-color);
-    border-radius: 0;
+    outline-color: color-mix(
+      in oklab,
+      var(--block-calendar-timeline-color) 45%,
+      transparent
+    );
+    border-radius: var(--theme-radius-md);
     transition:
       display var(--theme-transition-duration-base) ease-in-out allow-discrete,
       opacity var(--theme-transition-duration-base) ease-in-out,
-      outline-style 0.3s ease-in-out;
+      outline-style 0.3s ease-in-out,
+      outline-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
   }
 
   section:has([data-temporal-state="present"]) {
@@ -388,23 +434,38 @@ const { data: listYear, error } = await CalendarService.getYearData(
 
   hp-month[data-temporal-state="present"] {
     outline-style: solid;
+    outline-width: var(--theme-border-width-default);
+    outline-color: var(--theme-palette-primary);
+    background-color: rgb(from var(--theme-palette-secondary) r g b / 0.35);
+    box-shadow: 0 4px 16px
+      rgb(from var(--theme-palette-dominant-contrast) r g b / 0.08);
   }
 
   .section:has(hp-month[data-temporal-state="past"]) {
-    opacity: 0.6;
+    opacity: 0.78;
   }
 
   hp-month[data-temporal-state="future"] {
   }
 
   .events {
-    padding: var(--theme-space-size-400) 0;
+    padding: var(--theme-space-size-200) 0;
   }
 
   .events-item {
-    border-bottom: var(--theme-border-width-default) dotted
-      var(--theme-palette-dominant-contrast);
-    margin-bottom: var(--theme-space-size-200);
+    padding: var(--theme-space-size-200) 0;
+    border-bottom: var(--theme-border-width-subtle) dotted
+      color-mix(
+        in oklab,
+        var(--theme-palette-dominant-contrast) 28%,
+        transparent
+      );
+    margin-bottom: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .events-item:last-child {
+    border-bottom: 0;
   }
 </style>
 

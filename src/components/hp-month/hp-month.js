@@ -12,7 +12,7 @@ export class HPMonth extends LitElement {
     }
 
     :host {
-      font-family: sans-serif;
+      font-family: var(--theme-font-family-body, sans-serif);
       background: var(--block-calendar-background, #fff);
       color: var(--block-calendar-color, #000);
       overflow: hidden;
@@ -26,9 +26,10 @@ export class HPMonth extends LitElement {
 
     table {
       width: 100%;
-      border-collapse: collapse;
-      border-spacing: 0;
+      border-collapse: separate;
+      border-spacing: 3px;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     table caption {
@@ -41,21 +42,17 @@ export class HPMonth extends LitElement {
 
     table tr th {
       border-bottom: 1px solid var(--block-calendar-th-border-color, #000);
-      font-weight: normal;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--theme-palette-text-muted, #676354);
+      padding: 6px 4px 8px;
     }
 
     table tr td {
-      border-bottom: 1px solid var(--block-calendar-td-border-color, #aaa);
-    }
-
-    table tr:last-child td {
-      border-bottom: none;
-    }
-
-    table th,
-    table td {
-      padding: 6px;
+      padding: 7px 4px;
       font-size: 14px;
+      border-radius: 6px;
     }
 
     table td:nth-last-child(2),
@@ -67,20 +64,35 @@ export class HPMonth extends LitElement {
     table td.suggestion {
       background: var(--block-calendar-suggestion-background, #666);
       color: var(--block-calendar-suggestion-color, #fff);
+      box-shadow: inset 0 0 0 1px
+        color-mix(
+          in oklab,
+          var(--theme-palette-dominant-contrast, #0e0d06) 14%,
+          transparent
+        );
     }
 
     table td.holiday {
       background: var(--block-calendar-holiday-background, #222);
       color: var(--block-calendar-holiday-color, #fff);
+      font-weight: 700;
     }
 
     table td#today {
       background: var(--block-calendar-today-background, red);
       color: var(--block-calendar-today-color, #fff);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px
+        color-mix(
+          in oklab,
+          var(--theme-palette-dominant-contrast, #0e0d06) 16%,
+          transparent
+        );
     }
 
     table td.pre-month,
     table td.post-month {
+      background: transparent;
       color: var(--block-calendar-pre-post-color, #000);
     }
   `;
@@ -188,11 +200,11 @@ export class HPMonth extends LitElement {
   }
 
   renderPreMonth() {
-    return html`<td class="pre-month">x</td>`;
+    return html`<td class="pre-month" aria-hidden="true"></td>`;
   }
 
   renderPostMonth() {
-    return html`<td class="post-month">x</td>`;
+    return html`<td class="post-month" aria-hidden="true"></td>`;
   }
 
   renderSuggestion(day, today) {
@@ -223,10 +235,10 @@ export class HPMonth extends LitElement {
 
   renderWeekDayLabel(index) {
     if (!Array.isArray(this.weekDays) || this.weekDays.length < 1) {
-      return html`<td>X</td>`;
+      return html`<th scope="col">-</th>`;
     }
 
-    return html`<td>${this.weekDays[index]}</td>`;
+    return html`<th scope="col">${this.weekDays[index]}</th>`;
   }
 
   render() {

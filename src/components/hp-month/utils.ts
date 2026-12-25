@@ -85,8 +85,12 @@ export const composeMonthData = (
     });
   }
 
+  const trimmedData = data.filter((week) =>
+    week.some((day) => day.label !== "postMonth"),
+  );
+
   // Set suggestions
-  const output = data.map((week: WeekData) => {
+  const output = trimmedData.map((week: WeekData) => {
     const matchedHolidays = week.find((day) => day.holiday);
 
     if (matchedHolidays) {

@@ -45,58 +45,74 @@ const t = useTranslations(locale);
     border-top: var(--theme-border-size-thick) solid
       var(--theme-palette-primary);
     overflow: auto;
-    padding: var(--theme-space-size-400) 0;
-    background-color: rgb(from var(--theme-palette-secondary) r g b / 0.7);
-    box-shadow: inset 0 0 20px
-      rgb(from var(--theme-palette-primary) r g b / 0.15);
+    padding: var(--theme-space-size-300) 0;
+    background-color: rgb(from var(--theme-palette-secondary) r g b / 0.85);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow:
+      0 -2px 12px rgb(from var(--theme-palette-dominant-contrast) r g b / 0.08),
+      inset 0 0 20px rgb(from var(--theme-palette-primary) r g b / 0.12);
   }
 
   nav ul {
     display: flex;
     list-style-type: none;
     justify-content: center;
+    gap: var(--theme-space-size-200);
   }
 
   nav li .menu-link {
     display: block;
     padding: var(--theme-space-size-200) var(--theme-space-size-400);
-    margin: 0 var(--theme-space-size-200);
-    color: var(--theme-palette-primary-contrast);
-    border-width: 0 6px;
-    border-style: solid;
-    border-color: transparent;
+    color: var(--theme-palette-dominant-contrast);
     text-decoration: none;
     text-wrap: nowrap;
+    border-radius: var(--theme-radius-sm);
+    transition:
+      color var(--theme-transition-duration-fast) ease,
+      scale var(--theme-transition-duration-fast) ease;
   }
+
   nav li .menu-link::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     z-index: -1;
-    width: 100%;
-    height: 100%;
     background-color: var(--theme-palette-primary);
     mask-image: var(--mask-scribble);
     mask-position: 50%;
     mask-size: 100% 100%;
+    opacity: 0;
+    transition: opacity var(--theme-transition-duration-fast) ease;
   }
 
-  nav li [aria-current="page"],
-  nav li:hover .menu-link {
-    box-shadow:
-      3px 0 0 var(--theme-palette-primary),
-      -3px 0 0 var(--theme-palette-primary);
+  nav li .menu-link:hover::before {
+    opacity: 0.25;
   }
 
-  @media (min-width: 1200px) {
+  nav li .menu-link:active {
+    scale: 0.97;
+  }
+
+  nav li .menu-link[aria-current="page"] {
+    color: var(--theme-palette-primary-contrast);
+  }
+
+  nav li .menu-link[aria-current="page"]::before {
+    opacity: 1;
+  }
+
+  @media (min-width: 960px) {
     nav {
       position: relative;
       width: auto;
       border: 0;
       background-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       padding: var(--theme-space-size-200);
       box-shadow: none;
+      overflow: visible;
     }
 
     nav ul {

@@ -24,8 +24,18 @@ const list = transformToThisMonthData(data, index);
 
 <style>
   .root {
-    border-bottom: var(--theme-border-width-default) dotted
-      var(--theme-palette-dominant-contrast);
-    margin: 0 0 var(--theme-space-size-200) 0;
+    padding: var(--theme-space-size-200) 0;
+    border-bottom: var(--theme-border-width-subtle) dotted
+      color-mix(
+        in oklab,
+        var(--theme-palette-dominant-contrast) 28%,
+        transparent
+      );
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .root:last-of-type {
+    border-bottom: 0;
   }
 </style>
